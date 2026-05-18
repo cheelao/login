@@ -55,6 +55,7 @@ class CartController extends Controller
 
     public function history(Request $request)
     {
+        // test
         $query = auth()->user()->cartItems()->with('category')->whereNotNull('archived_at');
 
         $query->when($request->search, fn ($query, $search) => $query->where('name', 'like', "%{$search}%"));
